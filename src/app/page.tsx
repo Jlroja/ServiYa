@@ -1,62 +1,41 @@
-import { MessageCircle, ShieldCheck, Star } from 'lucide-react'
-import { CategoriaIcono } from '@/components/categoria-icono'
+import { ComoFunciona } from '@/components/landing/como-funciona'
+import { CtaTrabajadores } from '@/components/landing/cta-trabajadores'
+import { Footer } from '@/components/landing/footer'
+import { Hero } from '@/components/landing/hero'
+import { Navbar } from '@/components/landing/navbar'
+import { ServiciosCarousel } from '@/components/landing/servicios-carousel'
+import { imagenCategoria } from '@/lib/landing-imagenes'
 import { createClient } from '@/lib/supabase/server'
 
 export default async function Home() {
   const supabase = await createClient()
-  const { data: categorias, error } = await supabase
+  const { data: categorias } = await supabase
     .from('categorias')
     .select('id, nombre, slug, descripcion, icono')
     .order('nombre')
 
+  const servicios = (categorias ?? []).map((c) => ({ ...c, imagen: imagenCategoria(c.slug) }))
+
   return (
-    <main className="flex-1">
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-5xl px-6 py-16 text-center">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">ServiYa</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg opacity-90">
-            Conecta con trabajadores verificados y calificados cerca de ti en Cali, de manera
-            rápida, confiable y transparente.
-          </p>
-        </div>
-      </section>
+    <div className="relative isolate flex-1 overflow-hidden bg-[#07130f] text-white">
+      {/* Fondo: degradado verde ServiYa */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_60%_at_100%_0%,rgba(16,185,129,0.28),transparent_60%),radial-gradient(60%_40%_at_0%_30%,rgba(13,148,136,0.14),transparent_70%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]"
+      />
 
-      <section className="mx-auto max-w-5xl px-6 py-12">
-        <h2 className="text-2xl font-semibold">¿Qué servicio necesitas?</h2>
-
-        {error ? (
-          <p className="mt-6 text-destructive">No se pudieron cargar las categorías.</p>
-        ) : (
-          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {categorias?.map((c) => (
-              <li
-                key={c.id}
-                className="rounded-xl border bg-card p-4 transition-colors hover:border-primary"
-              >
-                <CategoriaIcono nombre={c.icono} className="size-7 text-primary" />
-                <p className="mt-3 font-medium">{c.nombre}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{c.descripcion}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="border-t bg-muted/40">
-        <div className="mx-auto grid max-w-5xl gap-6 px-6 py-12 sm:grid-cols-3">
-          {[
-            { Icono: ShieldCheck, titulo: 'Verificados', texto: 'Cada trabajador es revisado antes de aparecer.' },
-            { Icono: Star, titulo: 'Calificados', texto: 'Reseñas reales de otros clientes.' },
-            { Icono: MessageCircle, titulo: 'Chat directo', texto: 'Coordina el servicio sin salir de la app.' },
-          ].map(({ Icono, titulo, texto }) => (
-            <div key={titulo}>
-              <Icono className="size-6 text-primary" aria-hidden />
-              <p className="mt-2 font-medium">{titulo}</p>
-              <p className="text-sm text-muted-foreground">{texto}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </main>
+      <Navbar />
+      <main>
+        <Hero />
+        {servicios.length > 0 && <ServiciosCarousel servicios={servicios} />}
+        <ComoFunciona />
+        <CtaTrabajadores />
+      </main>
+      <Footer />
+    </div>
   )
 }
