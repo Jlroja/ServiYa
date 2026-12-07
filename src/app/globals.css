@@ -138,3 +138,50 @@
     display: none;
   }
 }
+
+/* Landing: herramientas que caen en el fondo del hero */
+@keyframes herramienta-caer {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--giro-ini, 0deg));
+    opacity: 0;
+  }
+  8%,
+  85% {
+    opacity: var(--op, 0.12);
+  }
+  100% {
+    transform: translate3d(var(--deriva, 0px), 115vh, 0) rotate(var(--giro-fin, 180deg));
+    opacity: 0;
+  }
+}
+
+@keyframes herramienta-mecer {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+.herramienta-cae {
+  animation-name: herramienta-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.herramienta-mece {
+  animation: herramienta-mecer 4s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .herramienta-cae,
+  .herramienta-mece {
+    animation: none;
+  }
+  .herramienta-cae {
+    opacity: var(--op, 0.12);
+    top: 20%;
+  }
+}

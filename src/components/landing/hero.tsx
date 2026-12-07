@@ -1,5 +1,6 @@
 import { BadgeCheck, MapPin, Search } from 'lucide-react'
 import Link from 'next/link'
+import { HerramientasCayendo } from './herramientas-cayendo'
 
 const SUGERENCIAS = [
   'Electricista urgente',
@@ -11,6 +12,7 @@ const SUGERENCIAS = [
 export function Hero() {
   return (
     <section className="relative px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-44">
+      <HerramientasCayendo />
       <div className="mx-auto max-w-3xl text-center">
         <p className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm text-white/75 backdrop-blur">
           <MapPin className="size-3.5 text-emerald-400" aria-hidden />
