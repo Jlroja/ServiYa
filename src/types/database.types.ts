@@ -479,6 +479,7 @@ export type Database = {
           zona_cobertura: string
         }[]
       }
+      elegir_rol_trabajador: { Args: Record<PropertyKey, never>; Returns: boolean }
       marcar_conversacion_leida: {
         Args: { p_conversacion_id: number }
         Returns: number

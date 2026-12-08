@@ -28,7 +28,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="es"
       className={`${jakarta.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col">
+      {/* suppressHydrationWarning: extensiones del navegador inyectan atributos en <body> (p. ej. location="localhost") */}
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>
     </html>
