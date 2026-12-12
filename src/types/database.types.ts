@@ -172,6 +172,7 @@ export type Database = {
         Row: {
           created_at: string
           cuerpo: string | null
+          enlace: string | null
           id: number
           leida: boolean
           tipo: string
@@ -182,6 +183,7 @@ export type Database = {
         Insert: {
           created_at?: string
           cuerpo?: string | null
+          enlace?: string | null
           id?: never
           leida?: boolean
           tipo: string
@@ -191,6 +193,7 @@ export type Database = {
         Update: {
           created_at?: string
           cuerpo?: string | null
+          enlace?: string | null
           id?: never
           leida?: boolean
           tipo?: string
@@ -338,7 +341,7 @@ export type Database = {
         Row: {
           anios_experiencia: number
           calificacion_promedio: number
-          categoria_id: number
+          categoria_id: number | null
           created_at: string
           descripcion: string | null
           disponible: boolean
@@ -347,8 +350,10 @@ export type Database = {
           latitud: number | null
           longitud: number | null
           motivo_rechazo: string | null
+          oficio_propuesto: string | null
           revisado_en: string | null
           revisado_por: string | null
+          solicitud_enviada_en: string | null
           telefono: string
           total_resenas: number
           updated_at: string
@@ -358,7 +363,7 @@ export type Database = {
         Insert: {
           anios_experiencia?: number
           calificacion_promedio?: number
-          categoria_id: number
+          categoria_id?: number | null
           created_at?: string
           descripcion?: string | null
           disponible?: boolean
@@ -367,8 +372,10 @@ export type Database = {
           latitud?: number | null
           longitud?: number | null
           motivo_rechazo?: string | null
+          oficio_propuesto?: string | null
           revisado_en?: string | null
           revisado_por?: string | null
+          solicitud_enviada_en?: string | null
           telefono: string
           total_resenas?: number
           updated_at?: string
@@ -377,7 +384,7 @@ export type Database = {
         Update: {
           anios_experiencia?: number
           calificacion_promedio?: number
-          categoria_id?: number
+          categoria_id?: number | null
           created_at?: string
           descripcion?: string | null
           disponible?: boolean
@@ -386,8 +393,10 @@ export type Database = {
           latitud?: number | null
           longitud?: number | null
           motivo_rechazo?: string | null
+          oficio_propuesto?: string | null
           revisado_en?: string | null
           revisado_por?: string | null
+          solicitud_enviada_en?: string | null
           telefono?: string
           total_resenas?: number
           updated_at?: string
@@ -419,21 +428,27 @@ export type Database = {
       }
       trabajadores_privado: {
         Row: {
-          cedula: string
           created_at: string
+          direccion: string
+          numero_documento: string
+          tipo_documento: Database["public"]["Enums"]["tipo_documento"]
           trabajador_id: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
-          cedula: string
           created_at?: string
+          direccion: string
+          numero_documento: string
+          tipo_documento: Database["public"]["Enums"]["tipo_documento"]
           trabajador_id: string
           updated_at?: string
         }
         Update: {
-          cedula?: string
           created_at?: string
+          direccion?: string
+          numero_documento?: string
+          tipo_documento?: Database["public"]["Enums"]["tipo_documento"]
           trabajador_id?: string
           updated_at?: string
         }
@@ -480,6 +495,21 @@ export type Database = {
         }[]
       }
       elegir_rol_trabajador: { Args: Record<PropertyKey, never>; Returns: boolean }
+      enviar_solicitud_trabajador: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      guardar_datos_trabajador: {
+        Args: {
+          p_categoria_id?: number
+          p_direccion: string
+          p_numero_documento: string
+          p_oficio_propuesto?: string
+          p_telefono: string
+          p_tipo_documento: Database["public"]["Enums"]["tipo_documento"]
+        }
+        Returns: undefined
+      }
       marcar_conversacion_leida: {
         Args: { p_conversacion_id: number }
         Returns: number
@@ -490,6 +520,7 @@ export type Database = {
       estado_reporte: "abierto" | "en_revision" | "resuelto" | "descartado"
       estado_trabajador: "en_revision" | "aprobado" | "rechazado" | "suspendido"
       rol_usuario: "cliente" | "trabajador" | "admin"
+      tipo_documento: "CC" | "CE" | "PPT" | "PAS"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -620,6 +651,7 @@ export const Constants = {
       estado_reporte: ["abierto", "en_revision", "resuelto", "descartado"],
       estado_trabajador: ["en_revision", "aprobado", "rechazado", "suspendido"],
       rol_usuario: ["cliente", "trabajador", "admin"],
+      tipo_documento: ["CC", "CE", "PPT", "PAS"],
     },
   },
 } as const

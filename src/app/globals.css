@@ -208,3 +208,24 @@
     animation: none;
   }
 }
+
+/* Navbar: la campana se mece cuando hay notificaciones sin leer */
+@keyframes campana-mecer {
+  0%, 60%, 100% { rotate: 0deg; }
+  10% { rotate: 14deg; }
+  20% { rotate: -12deg; }
+  30% { rotate: 8deg; }
+  40% { rotate: -5deg; }
+  50% { rotate: 2deg; }
+}
+
+.campana-suena {
+  transform-origin: 50% 10%;
+  animation: campana-mecer 2.4s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campana-suena {
+    animation: none;
+  }
+}

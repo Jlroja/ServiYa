@@ -4,6 +4,7 @@ import { Footer } from '@/components/landing/footer'
 import { Hero } from '@/components/landing/hero'
 import { Navbar } from '@/components/landing/navbar'
 import { ServiciosCarousel } from '@/components/landing/servicios-carousel'
+import { registroPendiente } from '@/lib/auth/destino'
 import { imagenCategoria } from '@/lib/landing-imagenes'
 import { createClient } from '@/lib/supabase/server'
 
@@ -20,7 +21,9 @@ export default async function Home() {
   const { data: perfil } = uid
     ? await supabase
         .from('perfiles')
-        .select('nombre_completo, avatar_url, rol')
+        .select(
+          'nombre_completo, avatar_url, rol, trabajadores!trabajadores_id_fkey(estado, solicitud_enviada_en)',
+        )
         .eq('id', uid)
         .single()
     : { data: null }
@@ -39,7 +42,20 @@ export default async function Home() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]"
       />
 
-      <Navbar usuario={perfil} />
+      <Navbar
+        usuario={
+          perfil && uid
+            ? {
+                id: uid,
+                nombre_completo: perfil.nombre_completo,
+                avatar_url: perfil.avatar_url,
+                rol: perfil.rol,
+                registroPendiente:
+                  perfil.rol === 'trabajador' && registroPendiente(perfil.trabajadores),
+              }
+            : null
+        }
+      />
       <main>
         <Hero />
         {servicios.length > 0 && <ServiciosCarousel servicios={servicios} />}

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { destinoTrasLogin } from '@/lib/auth/destino'
 import { rutaSegura } from '@/lib/auth/esquemas'
 import { createClient } from '@/lib/supabase/server'
 
@@ -41,5 +42,7 @@ export async function GET(request: NextRequest) {
     await supabase.rpc('elegir_rol_trabajador')
   }
 
-  return NextResponse.redirect(new URL(next, origin))
+  // Un trabajador con el registro a medias vuelve a completarlo.
+  const destino = esRecuperacion ? next : await destinoTrasLogin(supabase, next)
+  return NextResponse.redirect(new URL(destino, origin))
 }

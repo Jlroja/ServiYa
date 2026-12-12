@@ -4,6 +4,7 @@ import { LogOut, Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { Campana } from '@/components/notificaciones/campana'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
 import { Logo } from './logo'
@@ -15,6 +16,9 @@ const ENLACES = [
 ]
 
 export type UsuarioNavbar = {
+  id: string
+  /** Trabajador que no ha terminado su registro: la campana le recuerda terminarlo. */
+  registroPendiente: boolean
   nombre_completo: string
   avatar_url: string | null
   rol: 'cliente' | 'trabajador' | 'admin'
@@ -67,37 +71,42 @@ export function Navbar({ usuario }: { usuario: UsuarioNavbar }) {
           ))}
         </ul>
 
-        <div className="ml-auto hidden items-center gap-2 md:flex">
-          {usuario ? (
-            <MenuUsuario usuario={usuario} saliendo={saliendo} onSalir={cerrarSesion} />
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="rounded-full px-4 py-2 text-[15px] text-white/85 transition-colors hover:text-white"
-              >
-                Iniciar sesión
-              </Link>
-              <Link
-                href="/registro"
-                className="rounded-full bg-white px-5 py-2.5 text-[15px] font-semibold text-[#07130f] transition hover:bg-emerald-100"
-              >
-                Registrarse
-              </Link>
-            </>
-          )}
-        </div>
+        {/* Lado derecho: campana (con sesión), usuario / botones y menú móvil */}
+        <div className="ml-auto flex items-center gap-1 md:gap-2">
+          {usuario && <Campana uid={usuario.id} registroPendiente={usuario.registroPendiente} />}
 
-        <button
-          type="button"
-          onClick={() => setAbierto((v) => !v)}
-          className="ml-auto grid size-10 place-items-center rounded-full text-white hover:bg-white/10 md:hidden"
-          aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
-          aria-expanded={abierto}
-          aria-controls="menu-movil"
-        >
-          {abierto ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+          <div className="hidden items-center gap-2 md:flex">
+            {usuario ? (
+              <MenuUsuario usuario={usuario} saliendo={saliendo} onSalir={cerrarSesion} />
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="rounded-full px-4 py-2 text-[15px] text-white/85 transition-colors hover:text-white"
+                >
+                  Iniciar sesión
+                </Link>
+                <Link
+                  href="/registro"
+                  className="rounded-full bg-white px-5 py-2.5 text-[15px] font-semibold text-[#07130f] transition hover:bg-emerald-100"
+                >
+                  Registrarse
+                </Link>
+              </>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setAbierto((v) => !v)}
+            className="grid size-10 place-items-center rounded-full text-white hover:bg-white/10 md:hidden"
+            aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={abierto}
+            aria-controls="menu-movil"
+          >
+            {abierto ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </nav>
 
       {/* Menú móvil */}
@@ -148,7 +157,11 @@ export function Navbar({ usuario }: { usuario: UsuarioNavbar }) {
   )
 }
 
-const ROL_TEXTO = { cliente: 'Cliente', trabajador: 'Trabajador', admin: 'Administrador' } as const
+const ROL_TEXTO = {
+  cliente: 'Cliente',
+  trabajador: 'Trabajador',
+  admin: 'Administrador',
+} as const
 
 function MenuUsuario({
   usuario,

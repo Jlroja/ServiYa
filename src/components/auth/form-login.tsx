@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { destinoTrasLogin } from '@/lib/auth/destino'
 import { mensajeErrorAuth } from '@/lib/auth/errores'
 import { esquemaLogin, type DatosLogin } from '@/lib/auth/esquemas'
 import { createClient } from '@/lib/supabase/client'
@@ -31,13 +32,15 @@ export function FormLogin({ next, errorInicial, onIrARegistro }: Props) {
 
   async function entrar(datos: DatosLogin) {
     setError(undefined)
-    const { error } = await createClient().auth.signInWithPassword({
+    const supabase = createClient()
+    const { error } = await supabase.auth.signInWithPassword({
       email: datos.correo,
       password: datos.contrasena,
     })
     if (error) return setError(mensajeErrorAuth(error))
     setRedirigiendo(true)
-    router.replace(next)
+    // Un trabajador con el registro a medias vuelve a completarlo.
+    router.replace(await destinoTrasLogin(supabase, next))
     router.refresh()
   }
 

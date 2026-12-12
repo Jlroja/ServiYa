@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { mensajeErrorAuth } from '@/lib/auth/errores'
 import type { RolRegistro } from '@/lib/auth/esquemas'
 import { createClient } from '@/lib/supabase/client'
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 
 type Props = {
   texto: string
@@ -20,6 +21,15 @@ export function BotonGoogle({ texto, rol, next = '/', onError, disabled }: Props
 
   async function continuar() {
     setCargando(true)
+
+    // Si Google no está activado en Supabase, el navegador terminaría en una página
+    // con un JSON de error. Se revisa antes y se muestra un aviso normal.
+    if (!(await googleActivo())) {
+      setCargando(false)
+      onError('El inicio con Google aún no está activado. Regístrate con tu correo por ahora.')
+      return
+    }
+
     const callback = new URL('/auth/callback', window.location.origin)
     callback.searchParams.set('next', next)
     if (rol === 'trabajador') callback.searchParams.set('rol', 'trabajador')
@@ -50,6 +60,20 @@ export function BotonGoogle({ texto, rol, next = '/', onError, disabled }: Props
       {texto}
     </button>
   )
+}
+
+/** Lee la configuración pública de Supabase Auth. Si no se puede leer, deja intentar. */
+async function googleActivo() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+    })
+    if (!res.ok) return true
+    const ajustes = (await res.json()) as { external?: { google?: boolean } }
+    return ajustes.external?.google !== false
+  } catch {
+    return true
+  }
 }
 
 function LogoGoogle() {

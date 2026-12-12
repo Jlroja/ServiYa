@@ -5,6 +5,7 @@ import { Check, Lock, Mail, MailCheck, Search, User, Wrench } from 'lucide-react
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
+import { RUTA_REGISTRO_TRABAJADOR } from '@/lib/auth/destino'
 import { mensajeErrorAuth } from '@/lib/auth/errores'
 import {
   esquemaRegistro,
@@ -52,13 +53,17 @@ export function FormRegistro({ rolInicial, next, onIrALogin }: Props) {
   const rol = useWatch({ control, name: 'rol' })
   const contrasena = useWatch({ control, name: 'contrasena' }) ?? ''
 
+  // El trabajador sigue con su registro (datos, código del correo y documentos).
+  const destino = rol === 'trabajador' ? RUTA_REGISTRO_TRABAJADOR : next
+
   async function registrar(datos: DatosRegistro) {
     setError(undefined)
+    const destinoRegistro = datos.rol === 'trabajador' ? RUTA_REGISTRO_TRABAJADOR : next
     const { data, error } = await createClient().auth.signUp({
       email: datos.correo,
       password: datos.contrasena,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(destinoRegistro)}`,
         // El trigger crear_perfil_nuevo_usuario lee estos datos para crear el perfil.
         data: { nombre_completo: datos.nombre, rol: datos.rol },
       },
@@ -71,8 +76,13 @@ export function FormRegistro({ rolInicial, next, onIrALogin }: Props) {
       return setError('Ya existe una cuenta con este correo. Inicia sesión.')
     }
     if (data.session) {
-      router.replace(next)
+      router.replace(destinoRegistro)
       router.refresh()
+      return
+    }
+    if (datos.rol === 'trabajador') {
+      // Sin sesión todavía: el código del correo se escribe en el paso de verificación.
+      router.push(`${RUTA_REGISTRO_TRABAJADOR}?correo=${encodeURIComponent(datos.correo)}`)
       return
     }
     setCorreoEnviado(datos.correo)
@@ -109,7 +119,7 @@ export function FormRegistro({ rolInicial, next, onIrALogin }: Props) {
       <h2 className="text-xl font-bold tracking-tight text-neutral-900">Crea tu cuenta</h2>
       <p className="mt-0.5 text-[13px] text-neutral-500">
         {rol === 'trabajador'
-          ? 'Luego completas tu perfil profesional y un admin lo aprueba.'
+          ? 'Luego completas tus datos y documentos, y un asesor aprueba tu perfil.'
           : 'Es gratis y toma menos de un minuto.'}
       </p>
 
@@ -161,7 +171,7 @@ export function FormRegistro({ rolInicial, next, onIrALogin }: Props) {
       </fieldset>
 
       <div className="mt-3">
-        <BotonGoogle texto="Registrarme con Google" rol={rol} next={next} onError={setError} />
+        <BotonGoogle texto="Registrarme con Google" rol={rol} next={destino} onError={setError} />
       </div>
       <div className="my-2.5">
         <Separador />
