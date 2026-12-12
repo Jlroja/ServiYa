@@ -12,7 +12,7 @@ export type ServicioCarousel = {
   slug: string
   descripcion: string | null
   icono: string | null
-  imagen: string
+  imagen: string | null
 }
 
 export function ServiciosCarousel({ servicios }: { servicios: ServicioCarousel[] }) {
@@ -64,15 +64,13 @@ export function ServiciosCarousel({ servicios }: { servicios: ServicioCarousel[]
     <section
       id="servicios"
       aria-roledescription="carrusel"
-      aria-label="Servicios más buscados"
+      aria-label="Servicios"
       className="scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Servicios más buscados
-            </h2>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Servicios</h2>
             <p className="mt-1.5 text-white/60">Elige un oficio y conoce a los mejores de tu zona.</p>
           </div>
 
@@ -112,14 +110,21 @@ export function ServiciosCarousel({ servicios }: { servicios: ServicioCarousel[]
             >
               <Link href={`/buscar?categoria=${s.slug}`} className="group block">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10">
-                  <Image
-                    src={s.imagen}
-                    alt={s.nombre}
-                    fill
-                    priority={i < 2}
-                    sizes="(max-width: 640px) 78vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 280px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  {s.imagen ? (
+                    <Image
+                      src={s.imagen}
+                      alt={s.nombre}
+                      fill
+                      priority={i < 2}
+                      sizes="(max-width: 640px) 78vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 280px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    // Sin foto todavía: degradado verde con el ícono grande.
+                    <div className="absolute inset-0 grid place-items-center bg-linear-to-br from-emerald-500/25 via-teal-700/15 to-transparent transition-transform duration-500 group-hover:scale-105">
+                      <CategoriaIcono nombre={s.icono} className="size-16 text-white/35" />
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-linear-to-t from-black/55 via-black/0 to-black/10" />
                   <span className="absolute left-3 top-3 grid size-10 place-items-center rounded-xl bg-black/35 ring-1 ring-white/20 backdrop-blur-md">
                     <CategoriaIcono nombre={s.icono} className="size-5 text-white" />
