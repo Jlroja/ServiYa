@@ -185,3 +185,26 @@
     top: 20%;
   }
 }
+
+/* Landing: "Así funciona" — texto que se escribe solo en la demo de búsqueda */
+@keyframes escribir {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes cursor-parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-parpadea {
+  animation: cursor-parpadeo 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-parpadea {
+    animation: none;
+  }
+}
