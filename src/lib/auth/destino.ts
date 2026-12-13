@@ -15,7 +15,8 @@ export function registroPendiente(t: EstadoTrabajador) {
 
 /**
  * A dónde mandar al usuario justo después de iniciar sesión.
- * Un trabajador que no ha terminado su registro (datos + documentos) vuelve al formulario.
+ * Un trabajador que no ha terminado su registro (datos + documentos) vuelve al formulario,
+ * y un admin va a su panel.
  */
 export async function destinoTrasLogin(supabase: SupabaseClient<Database>, next: string) {
   const { data: auth } = await supabase.auth.getClaims()
@@ -27,6 +28,8 @@ export async function destinoTrasLogin(supabase: SupabaseClient<Database>, next:
     .select('rol, trabajadores!trabajadores_id_fkey(estado, solicitud_enviada_en)')
     .eq('id', uid)
     .maybeSingle()
+  // El admin entra directo a su panel (salvo que viniera de otra página).
+  if (perfil?.rol === 'admin') return next === '/' ? '/admin' : next
   if (perfil?.rol !== 'trabajador') return next
 
   return registroPendiente(perfil.trabajadores) ? RUTA_REGISTRO_TRABAJADOR : next

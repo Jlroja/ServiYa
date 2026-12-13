@@ -300,7 +300,10 @@ export type Database = {
           cliente_id: string
           comentario: string | null
           created_at: string
+          estado: Database["public"]["Enums"]["estado_resena"]
           id: number
+          moderada_en: string | null
+          moderada_por: string | null
           trabajador_id: string
         }
         ComputedFields: never
@@ -309,7 +312,10 @@ export type Database = {
           cliente_id: string
           comentario?: string | null
           created_at?: string
+          estado?: Database["public"]["Enums"]["estado_resena"]
           id?: never
+          moderada_en?: string | null
+          moderada_por?: string | null
           trabajador_id: string
         }
         Update: {
@@ -317,7 +323,10 @@ export type Database = {
           cliente_id?: string
           comentario?: string | null
           created_at?: string
+          estado?: Database["public"]["Enums"]["estado_resena"]
           id?: never
+          moderada_en?: string | null
+          moderada_por?: string | null
           trabajador_id?: string
         }
         Relationships: [
@@ -467,6 +476,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_aprobar_trabajador: {
+        Args: {
+          p_categoria_id?: number
+          p_nueva_categoria?: string
+          p_trabajador_id: string
+        }
+        Returns: number
+      }
+      admin_usuarios: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar_url: string
+          correo: string
+          creado_en: string
+          id: string
+          nombre_completo: string
+          rol: Database["public"]["Enums"]["rol_usuario"]
+          ultimo_ingreso: string
+        }[]
+      }
       buscar_trabajadores: {
         Args: {
           p_calificacion_min?: number
@@ -518,6 +547,7 @@ export type Database = {
     }
     Enums: {
       estado_reporte: "abierto" | "en_revision" | "resuelto" | "descartado"
+      estado_resena: "pendiente" | "aprobada" | "rechazada"
       estado_trabajador: "en_revision" | "aprobado" | "rechazado" | "suspendido"
       rol_usuario: "cliente" | "trabajador" | "admin"
       tipo_documento: "CC" | "CE" | "PPT" | "PAS"
@@ -649,6 +679,7 @@ export const Constants = {
   public: {
     Enums: {
       estado_reporte: ["abierto", "en_revision", "resuelto", "descartado"],
+      estado_resena: ["pendiente", "aprobada", "rechazada"],
       estado_trabajador: ["en_revision", "aprobado", "rechazado", "suspendido"],
       rol_usuario: ["cliente", "trabajador", "admin"],
       tipo_documento: ["CC", "CE", "PPT", "PAS"],

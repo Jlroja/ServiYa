@@ -1,6 +1,6 @@
 'use client'
 
-import { LogOut, Menu, X } from 'lucide-react'
+import { LayoutDashboard, LogOut, Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -194,6 +194,15 @@ function MenuUsuario({
           <span className="block text-xs text-white/55">{ROL_TEXTO[usuario.rol]}</span>
         </span>
       </div>
+      {usuario.rol === 'admin' && (
+        <Link
+          href="/admin"
+          className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[15px] font-semibold text-[#07130f] transition hover:bg-emerald-100"
+        >
+          <LayoutDashboard className="size-4" aria-hidden />
+          Panel
+        </Link>
+      )}
       <button
         type="button"
         onClick={onSalir}

@@ -54,6 +54,9 @@ const ICONOS: Record<string, LucideIcon> = {
   flame: Flame,
 }
 
+/** Nombres de ícono disponibles (para elegir en el panel admin). */
+export const NOMBRES_ICONOS = Object.keys(ICONOS)
+
 export function CategoriaIcono({ nombre, className }: { nombre: string | null; className?: string }) {
   const Icono = (nombre && ICONOS[nombre]) || Wrench
   return <Icono className={className} aria-hidden />
