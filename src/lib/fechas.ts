@@ -55,3 +55,7 @@ export function saludo(d = new Date()) {
   if (hora < 19) return 'Buenas tardes'
   return 'Buenas noches'
 }
+
+/** ¿La fecha cae dentro de los últimos `dias` días? */
+export const enUltimosDias = (d: Date | string, dias: number) =>
+  new Date(d).getTime() >= Date.now() - dias * 86_400_000

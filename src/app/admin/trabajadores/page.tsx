@@ -79,6 +79,17 @@ export default async function Trabajadores({ searchParams }: PageProps<'/admin/t
         }))}
       />
 
+      {filtro === 'incompleto' && (
+        <p className="mb-4 rounded-lg border bg-card px-4 py-3 text-sm text-muted-foreground">
+          Para eliminar varios registros incompletos a la vez (incluidos los que ni siquiera llenaron sus datos),
+          ve a{' '}
+          <Link href="/admin/usuarios?rol=incompletos" className="font-medium text-foreground underline">
+            Usuarios → Registro incompleto
+          </Link>
+          .
+        </p>
+      )}
+
       {filas.length === 0 ? (
         <Vacio
           icono={Wrench}

@@ -2,6 +2,7 @@
 
 import {
   ClipboardCheck,
+  Crown,
   ExternalLink,
   Flag,
   LayoutDashboard,
@@ -11,8 +12,10 @@ import {
   PanelLeft,
   Search,
   Shapes,
+  ShieldCheck,
   Star,
   Sun,
+  UserRound,
   Users,
   Wrench,
   X,
@@ -27,7 +30,7 @@ import { cn } from '@/lib/utils'
 import { Avatar } from './ui'
 
 
-type Contadores = { solicitudes: number; resenas: number; reportes: number }
+type Contadores = { solicitudes: number; resenas: number; reportes: number; administradores: number }
 
 type Enlace = { href: string; texto: string; icono: LucideIcon; contador?: keyof Contadores }
 
@@ -38,6 +41,7 @@ const GRUPOS: { titulo?: string; enlaces: Enlace[] }[] = [
     enlaces: [
       { href: '/admin/solicitudes', texto: 'Solicitudes', icono: ClipboardCheck, contador: 'solicitudes' },
       { href: '/admin/trabajadores', texto: 'Trabajadores', icono: Wrench },
+      { href: '/admin/clientes', texto: 'Clientes', icono: UserRound },
       { href: '/admin/resenas', texto: 'Reseñas', icono: Star, contador: 'resenas' },
       { href: '/admin/reportes', texto: 'Reportes', icono: Flag, contador: 'reportes' },
     ],
@@ -47,6 +51,7 @@ const GRUPOS: { titulo?: string; enlaces: Enlace[] }[] = [
     enlaces: [
       { href: '/admin/servicios', texto: 'Servicios', icono: Shapes },
       { href: '/admin/usuarios', texto: 'Usuarios', icono: Users },
+      { href: '/admin/administradores', texto: 'Administradores', icono: ShieldCheck, contador: 'administradores' },
     ],
   },
 ]
@@ -64,7 +69,7 @@ export function AdminShell({
 }: {
   temaInicial: TemaAdmin
   colapsadoInicial: boolean
-  admin: { nombre_completo: string; avatar_url: string | null; correo: string }
+  admin: { nombre_completo: string; avatar_url: string | null; correo: string; esSuperAdmin: boolean }
   contadores: Contadores
   children: ReactNode
 }) {
@@ -176,7 +181,7 @@ function Sidebar({
 }: {
   colapsado: boolean
   tema: TemaAdmin
-  admin: { nombre_completo: string; avatar_url: string | null; correo: string }
+  admin: { nombre_completo: string; avatar_url: string | null; correo: string; esSuperAdmin: boolean }
   contadores: Contadores
   pathname: string
   onTema: () => void
@@ -205,7 +210,10 @@ function Sidebar({
           {!colapsado && (
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-sm font-semibold">{admin.nombre_completo.split(' ')[0]}</span>
-              <span className="block truncate text-xs text-muted-foreground">Administrador</span>
+              <span className="flex items-center gap-1 truncate text-xs text-muted-foreground">
+                {admin.esSuperAdmin && <Crown className="size-3 text-amber-500" aria-hidden />}
+                {admin.esSuperAdmin ? 'Super administrador' : 'Administrador'}
+              </span>
             </span>
           )}
         </div>

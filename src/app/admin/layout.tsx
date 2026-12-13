@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: LayoutProps<'/admin'>) {
   const galletas = await cookies()
 
   // Pendientes para las insignias rojas del menú.
-  const [solicitudes, resenas, reportes] = await Promise.all([
+  const [solicitudes, resenas, reportes, propuestasAdmin] = await Promise.all([
     supabase
       .from('trabajadores')
       .select('id', { count: 'exact', head: true })
@@ -25,6 +25,7 @@ export default async function AdminLayout({ children }: LayoutProps<'/admin'>) {
       .from('reportes')
       .select('id', { count: 'exact', head: true })
       .in('estado', ['abierto', 'en_revision']),
+    supabase.from('solicitudes_admin').select('id', { count: 'exact', head: true }).eq('estado', 'pendiente'),
   ])
 
   return (
@@ -36,6 +37,8 @@ export default async function AdminLayout({ children }: LayoutProps<'/admin'>) {
         solicitudes: solicitudes.count ?? 0,
         resenas: resenas.count ?? 0,
         reportes: reportes.count ?? 0,
+        // Solo el super admin puede resolverlas: a los demás no se les marca.
+        administradores: admin.esSuperAdmin ? (propuestasAdmin.count ?? 0) : 0,
       }}
     >
       {children}

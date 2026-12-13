@@ -270,3 +270,52 @@ export const BOTON =
 export const BOTON_PRIMARIO = cn(BOTON, 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-500')
 export const BOTON_SECUNDARIO = cn(BOTON, 'border bg-card hover:bg-accent')
 export const BOTON_PELIGRO = cn(BOTON, 'bg-red-600 text-white hover:bg-red-500')
+
+/** "1 reseña" / "3 reseñas" */
+export const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`
+
+/** Fila de números grandes con su etiqueta (actividad de una cuenta). */
+export function Metricas({
+  items,
+}: {
+  items: { texto: string; valor: number | string; detalle?: string; alerta?: boolean; href?: string }[]
+}) {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {items.map((m) => {
+        const contenido = (
+          <>
+            <p className="text-xs text-muted-foreground">{m.texto}</p>
+            <p
+              className={cn(
+                'mt-1 text-2xl font-bold tabular-nums',
+                m.alerta && 'text-red-600 dark:text-red-400',
+              )}
+            >
+              {m.valor}
+            </p>
+            {m.detalle && <p className="text-xs text-muted-foreground">{m.detalle}</p>}
+          </>
+        )
+        return m.href ? (
+          <Link key={m.texto} href={m.href} className="rounded-lg bg-muted/60 p-3 transition hover:bg-accent">
+            {contenido}
+          </Link>
+        ) : (
+          <div key={m.texto} className="rounded-lg bg-muted/60 p-3">
+            {contenido}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Insignia de cuenta suspendida (bloqueo de ingreso). */
+export function InsigniaSuspendida() {
+  return (
+    <Insignia clase={ESTADOS_TRABAJADOR.suspendido.clase} icono={Ban}>
+      Suspendida
+    </Insignia>
+  )
+}

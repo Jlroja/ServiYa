@@ -1,10 +1,9 @@
 'use client'
 
-import { Ban, Check, Hourglass, Loader2, RotateCcw, X } from 'lucide-react'
+import { BadgeCheck, Ban, Check, Hourglass, Loader2, X } from 'lucide-react'
 import { useState, useTransition } from 'react'
 import {
   aprobarTrabajador,
-  cambiarEstadoTrabajador,
   rechazarTrabajador,
   type Resultado,
 } from '@/app/admin/acciones'
@@ -37,7 +36,6 @@ export function AccionesTrabajador(p: Props) {
   const [categoria, setCategoria] = useState(p.categoriaId ? String(p.categoriaId) : '')
   const [rechazando, setRechazando] = useState(false)
   const [motivo, setMotivo] = useState('')
-  const [confirmarSuspension, setConfirmarSuspension] = useState(false)
 
   const ejecutar = (accion: () => Promise<Resultado>) =>
     iniciar(async () => {
@@ -64,54 +62,19 @@ export function AccionesTrabajador(p: Props) {
 
   if (p.estado === 'aprobado') {
     return (
-      <div className="space-y-3">
-        <p className="text-sm text-muted-foreground">
-          El perfil está visible para los clientes. Si incumple las normas, puedes suspenderlo.
-        </p>
-        {confirmarSuspension ? (
-          <div className="space-y-2 rounded-lg border border-orange-500/30 bg-orange-500/5 p-3">
-            <p className="text-sm font-medium">¿Suspender a este trabajador?</p>
-            <p className="text-xs text-muted-foreground">Dejará de aparecer en las búsquedas. Se le avisará.</p>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                disabled={pendiente}
-                onClick={() => ejecutar(() => cambiarEstadoTrabajador(p.id, 'suspendido'))}
-                className={BOTON_PELIGRO}
-              >
-                {pendiente ? <Loader2 className="size-4 animate-spin" /> : <Ban className="size-4" />}
-                Sí, suspender
-              </button>
-              <button type="button" onClick={() => setConfirmarSuspension(false)} className={BOTON_SECUNDARIO}>
-                Cancelar
-              </button>
-            </div>
-          </div>
-        ) : (
-          <button type="button" onClick={() => setConfirmarSuspension(true)} className={BOTON_SECUNDARIO}>
-            <Ban className="size-4" /> Suspender
-          </button>
-        )}
-        {error_}
-      </div>
+      <p className="flex gap-2 text-sm text-muted-foreground">
+        <BadgeCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden />
+        Aprobado. El perfil está visible para los clientes.
+      </p>
     )
   }
 
   if (p.estado === 'suspendido') {
     return (
-      <div className="space-y-3">
-        <p className="text-sm text-muted-foreground">El perfil está oculto para los clientes.</p>
-        <button
-          type="button"
-          disabled={pendiente}
-          onClick={() => ejecutar(() => cambiarEstadoTrabajador(p.id, 'aprobado'))}
-          className={BOTON_PRIMARIO}
-        >
-          {pendiente ? <Loader2 className="size-4 animate-spin" /> : <RotateCcw className="size-4" />}
-          Reactivar perfil
-        </button>
-        {error_}
-      </div>
+      <p className="flex gap-2 text-sm text-muted-foreground">
+        <Ban className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden />
+        Suspendido. El perfil está oculto; reactívalo desde «Gestión de la cuenta».
+      </p>
     )
   }
 

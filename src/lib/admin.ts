@@ -20,7 +20,16 @@ export const exigirAdmin = cache(async () => {
     .maybeSingle()
   if (perfil?.rol !== 'admin') notFound()
 
-  return { supabase, admin: { ...perfil, correo: auth?.claims?.email ?? '' } }
+  const { data: superAdmin } = await supabase
+    .from('super_admins')
+    .select('usuario_id')
+    .eq('usuario_id', uid)
+    .maybeSingle()
+
+  return {
+    supabase,
+    admin: { ...perfil, correo: auth?.claims?.email ?? '', esSuperAdmin: !!superAdmin },
+  }
 })
 
 /** Para Server Actions: igual que exigirAdmin pero devuelve null en vez de redirigir. */
