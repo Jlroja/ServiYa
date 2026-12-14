@@ -481,6 +481,7 @@ export type Database = {
           revisado_por: string | null
           solicitud_enviada_en: string | null
           telefono: string
+          titular: string | null
           total_resenas: number
           updated_at: string
           zona_cobertura: string | null
@@ -503,6 +504,7 @@ export type Database = {
           revisado_por?: string | null
           solicitud_enviada_en?: string | null
           telefono: string
+          titular?: string | null
           total_resenas?: number
           updated_at?: string
           zona_cobertura?: string | null
@@ -524,6 +526,7 @@ export type Database = {
           revisado_por?: string | null
           solicitud_enviada_en?: string | null
           telefono?: string
+          titular?: string | null
           total_resenas?: number
           updated_at?: string
           zona_cobertura?: string | null

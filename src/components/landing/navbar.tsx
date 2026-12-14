@@ -1,6 +1,6 @@
 'use client'
 
-import { LayoutDashboard, LogOut, Menu, X } from 'lucide-react'
+import { LayoutDashboard, LogOut, Menu, UserRoundPen, X } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -201,6 +201,15 @@ function MenuUsuario({
         >
           <LayoutDashboard className="size-4" aria-hidden />
           Panel
+        </Link>
+      )}
+      {usuario.rol === 'trabajador' && !usuario.registroPendiente && (
+        <Link
+          href="/mi-perfil"
+          className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[15px] font-semibold text-[#07130f] transition hover:bg-emerald-100"
+        >
+          <UserRoundPen className="size-4" aria-hidden />
+          Mi perfil
         </Link>
       )}
       <button

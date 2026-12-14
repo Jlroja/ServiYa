@@ -32,5 +32,7 @@ export async function destinoTrasLogin(supabase: SupabaseClient<Database>, next:
   if (perfil?.rol === 'admin') return next === '/' ? '/admin' : next
   if (perfil?.rol !== 'trabajador') return next
 
-  return registroPendiente(perfil.trabajadores) ? RUTA_REGISTRO_TRABAJADOR : next
+  if (registroPendiente(perfil.trabajadores)) return RUTA_REGISTRO_TRABAJADOR
+  // Trabajador aprobado: entra a su perfil (salvo que viniera de otra página).
+  return next === '/' && perfil.trabajadores?.estado === 'aprobado' ? '/mi-perfil' : next
 }

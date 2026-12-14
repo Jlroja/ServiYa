@@ -124,6 +124,15 @@ export default async function DetalleTrabajador({ params }: PageProps<'/admin/tr
               <span className="text-violet-700 dark:text-violet-300">Propone: {t.oficio_propuesto}</span>
             )}
           </p>
+          {t.estado === 'aprobado' && (
+            <Link
+              href={`/trabajadores/${t.id}`}
+              target="_blank"
+              className="mt-1 inline-block text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-300"
+            >
+              Ver perfil público ↗
+            </Link>
+          )}
           {t.revisor && t.revisado_en && (
             <p className="mt-1 text-xs text-muted-foreground">
               Revisado por {t.revisor.nombre_completo} {hace(t.revisado_en)}

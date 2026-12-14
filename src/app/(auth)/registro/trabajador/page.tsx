@@ -55,7 +55,7 @@ export default async function RegistroTrabajadorPage({
   if (perfil?.rol !== 'trabajador') redirect('/')
 
   const t = perfil.trabajadores
-  if (t?.estado === 'aprobado' || t?.estado === 'suspendido') redirect('/')
+  if (t?.estado === 'aprobado' || t?.estado === 'suspendido') redirect('/mi-perfil')
 
   let paso: PasoOnboarding = 'datos'
   if (t) {
